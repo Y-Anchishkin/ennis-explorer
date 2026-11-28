@@ -1,0 +1,83 @@
+[
+  {
+    "id": "getting-around",
+    "icon": "🚌",
+    "title": "Getting around",
+    "titleUk": "Як пересуватися",
+    "points": [
+      "Town bus: routes NS1 and NS2 come every 30 minutes, 7 days a week. They go to the town centre, Ennis Hospital and the station.",
+      "Train: from Ennis station, trains go to Limerick and Galway. For Dublin or Cork, change trains in Limerick.",
+      "Shannon Airport: buses 51, 330 and 343 go from Ennis to the airport.",
+      "Use the TFI Live app or transportforireland.ie to see bus times.",
+      "[[Free Travel]]: if you are 66 or older and you live in Ireland permanently, you can get free public transport. Ask at Intreo or Citizens Information."
+    ],
+    "sources": [
+      { "title": "TFI: Ennis town services", "url": "https://www.transportforireland.ie/plan-a-journey/network-maps/ennis-town-services/" },
+      { "title": "Wikipedia: Ennis railway station", "url": "https://en.wikipedia.org/wiki/Ennis_railway_station" },
+      { "title": "Bus Éireann: Shannon Airport", "url": "https://buseireann.ie/inner.php?id=251" },
+      { "title": "bustimes.org: Ennis Station stop", "url": "https://bustimes.org/stops/8360B6353401" },
+      { "title": "gov.ie: Free Travel Scheme", "url": "https://www.gov.ie/freetravel" }
+    ]
+  },
+  {
+    "id": "doctor",
+    "icon": "🩺",
+    "title": "Doctor and health",
+    "titleUk": "Лікар і здоров'я",
+    "points": [
+      "In Ireland, your family doctor is called a [[GP]]. Find a GP near your home and ask to [[register]] as a patient.",
+      "A [[pharmacist]] can give advice about small health problems. There are many pharmacies in the town centre — see the 💊 layer on the map.",
+      "Evening, night or weekend: call ShannonDoc on 0818 123 500. A nurse will call you back.",
+      "Small injuries: Ennis Injury Unit, Ennis Hospital, Gort Road. Open 8:00–20:00 every day.",
+      "Emergency: call 112 or 999."
+    ],
+    "sources": [
+      { "title": "HSE: Ennis Injury Unit", "url": "https://www.hse.ie/services/find-urgent-emergency-care/ennis-injury-unit/" },
+      { "title": "Clare Echo: ShannonDoc number", "url": "https://www.clareecho.ie/busy-period-ahead-for-shannondoc-as-patient-numbers-significantly-increase/" }
+    ]
+  },
+  {
+    "id": "papers",
+    "icon": "📄",
+    "title": "Help with papers",
+    "titleUk": "Допомога з документами",
+    "points": [
+      "Citizens Information Ennis gives free help with forms, [[social welfare]], housing and your rights. Bank Place Apartments, Bindon Lane. Phone 0818 07 5260.",
+      "Intreo Centre Ennis (Department of Social Protection): Block 1, Kilrush Road, V95 YP70. Phone 0818 405060. Here you can book an appointment for a [[Public Services Card]].",
+      "Bring your documents (passport, proof of address) to every appointment."
+    ],
+    "sources": [
+      { "title": "Housing Agency: Ennis Citizens Information Centre", "url": "https://www.housingagency.ie/housing-information/homeless-services/homeless-directory/services/ennis-citizens-information-centre" },
+      { "title": "gov.ie: Ennis Intreo Centre", "url": "https://www.gov.ie/en/directory/page/2e0c94-intreo-centre-ennis" }
+    ]
+  },
+  {
+    "id": "learning",
+    "icon": "📚",
+    "title": "Library and English classes",
+    "titleUk": "Бібліотека і курси англійської",
+    "points": [
+      "De Valera Library is next to glór, on the Causeway Link. Joining a public library in Ireland is free.",
+      "English classes for adults are called [[ESOL]] (English for Speakers of Other Languages). The College of Further Education and Training (Limerick and Clare ETB) runs ESOL classes in Clare. See collegeoffet.ie or ask at the library.",
+      "Use this app: tap the green words to learn them, and save new words with ⭐."
+    ],
+    "sources": [
+      { "title": "Clare County Council: new County Library", "url": "https://clarecoco.ie/your-council/[news]/taoiseach-simon-harris-officially-opens-clare-s-new-county-library-and-cultural-centre.html" },
+      { "title": "College of FET: Ennistymon campus courses (ESOL)", "url": "https://collegeoffet.ie/ennistymon-campus/" }
+    ]
+  },
+  {
+    "id": "shopping",
+    "icon": "🛒",
+    "title": "Shopping",
+    "titleUk": "Покупки",
+    "points": [
+      "Big [[supermarkets]]: Tesco and Aldi on Francis Street (near the town centre), Aldi on Kilrush Road, SuperValu on Tulla Road, Lidl in the north of town.",
+      "For fruit and vegetables, there are small shops on Turnpike Road, Old Mill Road and Market Place.",
+      "Turn on the 🛒 layer on the map to see all the shops."
+    ],
+    "sources": [
+      { "title": "OpenStreetMap contributors (data checked 28 Nov 2026)", "url": "https://www.openstreetmap.org/copyright" }
+    ]
+  }
+]

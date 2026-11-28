@@ -1,0 +1,44 @@
+{
+  "checked": "28 November 2026",
+  "source": { "title": "OpenStreetMap contributors (data checked 28 Nov 2026)", "url": "https://www.openstreetmap.org/copyright" },
+  "pharmacies": [
+    { "name": "O'Sullivan's Pharmacy", "street": "10 O'Connell Street", "lat": 52.84395, "lon": -8.98263 },
+    { "name": "McLoughlin's Pharmacy", "street": "Cooks Lane", "lat": 52.8429, "lon": -8.98237 },
+    { "name": "Haven Pharmacy", "street": "Abbey Street", "lat": 52.84493, "lon": -8.98208 },
+    { "name": "Allcare Pharmacy", "street": "O'Connell Street", "lat": 52.84283, "lon": -8.9831 },
+    { "name": "Life Pharmacy", "street": "Gort Road", "lat": 52.8528, "lon": -8.98358 },
+    { "name": "C&F Pharmacy", "street": "Summerhill", "lat": 52.8433, "lon": -8.98544 },
+    { "name": "Rochford's Pharmacy", "street": "21 Parnell Street", "lat": 52.844, "lon": -8.98452 },
+    { "name": "Fennell's Pharmacy", "street": "Arthur's Lane", "lat": 52.84428, "lon": -8.98243 },
+    { "name": "O'Sullivan's Pharmacy", "street": "High Street", "lat": 52.84454, "lon": -8.98355 },
+    { "name": "Duffy's Pharmacy", "street": "Francis Street", "lat": 52.84553, "lon": -8.97579 },
+    { "name": "Richford's Pharmacy", "street": "Francis Street", "lat": 52.84565, "lon": -8.97722 },
+    { "name": "Murphy's Pharmacy", "street": "Tulla Road", "lat": 52.8564, "lon": -8.95888 },
+    { "name": "Rochford's Pharmacy", "street": "Westgate Business Park", "lat": 52.83106, "lon": -8.99711 },
+    { "name": "O'Connell's Medical Hall", "street": "Friary Bow", "lat": 52.84481, "lon": -8.9822 },
+    { "name": "Boots", "street": "O'Connell Street", "lat": 52.84308, "lon": -8.98288 }
+  ],
+  "defibrillators": [
+    { "name": "Defibrillator (AED)", "lat": 52.85651, "lon": -8.95995 },
+    { "name": "Defibrillator (AED)", "lat": 52.84107, "lon": -8.98397 },
+    { "name": "Defibrillator (AED)", "lat": 52.83806, "lon": -8.97296 },
+    { "name": "Defibrillator (AED)", "lat": 52.84601, "lon": -8.98848 },
+    { "name": "Defibrillator (AED)", "lat": 52.83909, "lon": -8.97526 },
+    { "name": "Defibrillator (AED)", "lat": 52.84447, "lon": -8.98269 },
+    { "name": "Defibrillator (AED)", "lat": 52.84326, "lon": -8.98541 }
+  ],
+  "shops": [
+    { "name": "Tesco", "street": "Francis Street", "lat": 52.84536, "lon": -8.97635 },
+    { "name": "Aldi", "street": "Francis Street", "lat": 52.8467, "lon": -8.97618 },
+    { "name": "Aldi", "street": "Kilrush Road", "lat": 52.83165, "lon": -8.99406 },
+    { "name": "Lidl", "street": "Gort Road area (Dulick)", "lat": 52.86489, "lon": -8.9823 },
+    { "name": "SuperValu", "street": "Tulla Road", "lat": 52.85668, "lon": -8.95978 },
+    { "name": "Centra", "street": "near the station", "lat": 52.83852, "lon": -8.97812 },
+    { "name": "Clare Fruit and Veg Market", "street": "Turnpike Road", "lat": 52.84099, "lon": -8.98435 },
+    { "name": "Greenacres Fruit & Veg", "street": "Old Mill Road", "lat": 52.84401, "lon": -8.98872 },
+    { "name": "O'Connor's Vegetables", "street": "Market Place", "lat": 52.84294, "lon": -8.98534 }
+  ],
+  "transport": [
+    { "name": "Ennis bus and train station", "street": "Station Road / Quinn Road", "lat": 52.83916, "lon": -8.9753 }
+  ]
+}

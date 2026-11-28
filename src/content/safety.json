@@ -1,0 +1,119 @@
+{
+  "emergency": {
+    "numbers": ["112", "999"],
+    "easy": "In an [[emergency]], call 112 or 999. It is free. They send the Gardaí (police), an [[ambulance]] or the fire brigade. Say “I need an ambulance” or “I need the Gardaí”, then say where you are.",
+    "sources": [
+      { "title": "Garda: station directory (call 999/112)", "url": "https://www.garda.ie/en/contact-us/station-directory/corofin-clare.html" }
+    ]
+  },
+  "helpPlaces": [
+    {
+      "id": "garda",
+      "kind": "police",
+      "title": "Ennis Garda Station (police)",
+      "titleUk": "Поліцейська дільниця (Гарда)",
+      "lat": 52.84706,
+      "lon": -8.98116,
+      "address": "Abbey Street, Ennis, V95 TR83",
+      "phone": "065 684 8100",
+      "easy": "The main [[Garda]] (police) station for Ennis and Clare. Go here or call to report a problem that is not an emergency.",
+      "sources": [
+        { "title": "Garda: Ennis station", "url": "https://www.garda.ie/en/contact-us/station-directory/ennis.html" }
+      ]
+    },
+    {
+      "id": "injury-unit",
+      "kind": "hospital",
+      "title": "Ennis Injury Unit (Ennis Hospital)",
+      "titleUk": "Травмпункт (лікарня Енніса)",
+      "lat": 52.85109,
+      "lon": -8.98323,
+      "address": "Ennis Hospital, Gort Road, Ennis, V95 HN29",
+      "phone": "065 686 3121",
+      "hours": "8:00 – 20:00, every day",
+      "easy": "For small [[injuries]], like a cut, a burn or a [[sprain]]. For people aged 5 and older. It is NOT for chest pain, breathing problems or a very serious illness — for these, call 112.",
+      "sources": [
+        { "title": "HSE: Ennis Injury Unit", "url": "https://www.hse.ie/services/find-urgent-emergency-care/ennis-injury-unit/" },
+        { "title": "HSE: Injury unit hours and phone numbers", "url": "https://healthservice.hse.ie/healthcare-delivery/ul-hospitals-group/ulh-blogs/injury-units-fast-efficient-high-quality-service-for-thousands-of-patients-in-midwest-every-year.html" },
+        { "title": "Clare Live: hours stay 8am–8pm (Dec 2025)", "url": "https://www.clarelive.ie/news/health/1567595/hse-have-no-plans-to-expand-ennis-injury-unit-opening-hours.html" }
+      ]
+    },
+    {
+      "id": "citizens-info",
+      "kind": "info",
+      "title": "Citizens Information Ennis",
+      "titleUk": "Інформаційний центр для громадян",
+      "lat": 52.84538,
+      "lon": -8.98482,
+      "address": "Bank Place Apartments, Bindon Lane, Ennis, V95 D963",
+      "phone": "0818 07 5260",
+      "hours": "Mon, Tue, Thu, Fri 10:00–12:30. Mon–Fri 14:00–16:00",
+      "easy": "Free help with papers, [[social welfare]], housing and your rights. You can just walk in, or call or email (ennis@citinfo.ie).",
+      "sources": [
+        { "title": "Housing Agency: Ennis Citizens Information Centre", "url": "https://www.housingagency.ie/housing-information/homeless-services/homeless-directory/services/ennis-citizens-information-centre" }
+      ]
+    }
+  ],
+  "noPinHelp": [
+    {
+      "id": "shannondoc",
+      "title": "ShannonDoc — doctor when your GP is closed",
+      "titleUk": "ShannonDoc — лікар, коли ваш сімейний лікар не працює",
+      "phone": "0818 123 500",
+      "easy": "In the evening, at night and at weekends, when your [[GP]] is closed, call ShannonDoc. A nurse will call you back. You must call first — you cannot just walk in.",
+      "sources": [
+        { "title": "Clare Echo: ShannonDoc number 0818 123 500", "url": "https://www.clareecho.ie/busy-period-ahead-for-shannondoc-as-patient-numbers-significantly-increase/" },
+        { "title": "HSE: How GP out-of-hours works", "url": "https://www.hse.ie/services/find-urgent-emergency-care/shannondoc-shannon/" }
+      ]
+    },
+    {
+      "id": "uhl",
+      "title": "Emergency Department: University Hospital Limerick",
+      "titleUk": "Відділення невідкладної допомоги: лікарня в Лімерику",
+      "easy": "Ennis Hospital has no 24-hour [[Emergency Department]]. The nearest one is University Hospital Limerick. In a serious emergency, call 112 for an ambulance.",
+      "sources": [
+        { "title": "HSE: Ennis Injury Unit (when to go to an emergency department)", "url": "https://www2.hse.ie/services/find-urgent-emergency-care/ennis-injury-unit/" }
+      ]
+    }
+  ],
+  "notes": [
+    {
+      "id": "town-centre-drinking",
+      "title": "Town centre: daytime street drinking",
+      "titleUk": "Центр міста: розпивання алкоголю на вулиці вдень",
+      "date": "July 2026",
+      "lat": 52.8436,
+      "lon": -8.9828,
+      "easy": "In 2026 the Gardaí said some people were drinking alcohol on the street in the daytime, around O'Connell Street, and behaving badly. The Gardaí are working on this. Some people got court orders to stay away from these streets. Most of the time the town centre is busy and normal.",
+      "sources": [
+        { "title": "Clare FM: Gardaí want to end public day drinking (20 July 2026)", "url": "https://www.clare.fm/news/gardai-looking-to-eradicate-public-day-drinking-from-ennis-town-centre/" }
+      ]
+    },
+    {
+      "id": "town-bus-diversions",
+      "title": "Town bus: route changes in Ballymaley and Cloughleigh",
+      "titleUk": "Міський автобус: зміни маршруту в Ballymaley і Cloughleigh",
+      "date": "November 2026",
+      "easy": "In November 2026, some people threw things at town buses. Because of this, buses in the Ballymaley and Cloughleigh areas were sometimes [[diverted]] or cancelled. The last problem was on a Sunday evening. Check the TFI Live app before you travel.",
+      "sources": [
+        { "title": "Clare FM: Town bus service changes (26 Nov 2026)", "url": "https://www.clare.fm/news/anti-social-behaviour-incidents-prompt-ennis-town-bus-service-changes/" }
+      ]
+    }
+  ],
+  "aboutNotes": "We only show a note when the Gardaí, the council or another official body confirmed the problem, and only from the last 2–3 years. One news story does not mean an area is dangerous. Ask your neighbours — they know the area best.",
+  "crimeContext": {
+    "easy": "Official crime numbers in Ireland are counted for each Garda station, not for each street. The Garda station in Ennis covers the whole town and more, so we cannot say which street is safer. In 2024 the Ennis station area had 577 [[thefts]] — 8% less than in 2023. A senior Garda officer said Ennis is similar to other towns of the same size.",
+    "sources": [
+      { "title": "Clare FM: crime figures for Clare Garda stations", "url": "https://www.clare.fm/news/violent-crime-more-prevalent-than-any-other-offence-type-at-four-clare-garda-stations/" },
+      { "title": "Clare FM: Chief Superintendent on Ennis", "url": "https://www.clare.fm/news/ennis-councillors-call-communication-gardai-curb-anti-social-behaviour/" },
+      { "title": "CSO: how crime is recorded", "url": "https://cso.ie/en/releasesandpublications/ep/p-rc/recordedcrimeq22024/backgroundnotes" }
+    ]
+  },
+  "tips": [
+    "Lock your car. Do not leave bags or phones where people can see them.",
+    "At night, walk on main streets with lights. Quiet river paths have few people after dark.",
+    "Save these numbers in your phone: 112 (emergency), 065 684 8100 (Garda station), 0818 123 500 (ShannonDoc).",
+    "Before you rent a home near the river, check the flood map on floodinfo.ie.",
+    "If something feels wrong, go into a shop, a pharmacy or a hotel and ask for help."
+  ]
+}

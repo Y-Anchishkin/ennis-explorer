@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" rx="112" fill="#1f5f4a"/>
+  <!-- friary tower -->
+  <path d="M214 120h84v28h-14v34h14v150h-84V182h14v-34h-14z" fill="#fff"/>
+  <path d="M236 120v-18h12v18zM264 120v-18h12v18z" fill="#fff"/>
+  <rect x="244" y="200" width="24" height="44" rx="12" fill="#1f5f4a"/>
+  <rect x="244" y="270" width="24" height="62" rx="12" fill="#1f5f4a"/>
+  <!-- ground -->
+  <rect x="132" y="332" width="248" height="16" rx="8" fill="#fff"/>
+  <!-- River Fergus -->
+  <path d="M120 384c28-18 56-18 84 0s56 18 84 0 56-18 84 0" fill="none" stroke="#9fd8bf" stroke-width="18" stroke-linecap="round"/>
+  <path d="M152 424c26-16 52-16 78 0s52 16 78 0 52-16 78 0" fill="none" stroke="#9fd8bf" stroke-width="14" stroke-linecap="round" opacity=".7"/>
+</svg>

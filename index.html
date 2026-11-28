@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>Ennis Explorer</title>
+    <meta name="description" content="Explore Ennis, Co. Clare: map, history, local changes and safety — in simple English with Ukrainian help." />
+    <meta name="theme-color" content="#1f5f4a" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="Ennis" />
+  </head>
+  <body>
+    <a class="skip" href="#content">Skip to content</a>
+    <header class="topbar">
+      <div class="brand">
+        <img src="/favicon.svg" alt="" width="30" height="30" />
+        <span>Ennis Explorer</span>
+      </div>
+      <div class="top-actions">
+        <button type="button" id="btn-text" class="top-btn" aria-pressed="false" aria-label="Bigger text">Aa</button>
+        <button type="button" id="btn-uk" class="top-btn" aria-pressed="true" aria-label="Show Ukrainian help">УКР</button>
+      </div>
+    </header>
+
+    <p id="offline" class="offline" hidden>📴 No internet. Stories still work. The map shows only places you looked at before.</p>
+
+    <main id="content">
+      <section id="tab-map" class="tab tab-map" hidden>
+        <div id="layer-chips" class="layer-chips" role="group" aria-label="Map layers"></div>
+        <div id="map" class="map" role="application" aria-label="Map of Ennis"></div>
+        <div class="map-buttons">
+          <button type="button" id="btn-locate" class="fab" aria-label="Show where I am">📍 Where am I?</button>
+          <button type="button" id="btn-centre" class="fab fab-small" aria-label="Back to the town centre">🎯 Centre</button>
+        </div>
+      </section>
+      <section id="tab-history" class="tab page" hidden></section>
+      <section id="tab-changes" class="tab page" hidden></section>
+      <section id="tab-safety" class="tab page" hidden></section>
+      <section id="tab-new" class="tab page" hidden></section>
+      <section id="tab-words" class="tab page" hidden></section>
+    </main>
+
+    <nav id="nav" class="nav" aria-label="Main"></nav>
+
+    <div id="sheet" class="sheet-wrap" hidden>
+      <div class="sheet-backdrop"></div>
+      <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-title">
+        <button type="button" id="sheet-close" class="sheet-close" aria-label="Close">✕</button>
+        <div id="sheet-body"></div>
+      </div>
+    </div>
+
+    <div id="toast" class="toast" role="status" hidden></div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

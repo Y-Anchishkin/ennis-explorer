@@ -1,0 +1,119 @@
+[
+  {
+    "id": "town-bus",
+    "title": "New town bus: NS1 and NS2",
+    "titleUk": "Новий міський автобус NS1 і NS2",
+    "status": "done",
+    "when": "Started 18 October 2026",
+    "easy": "Ennis now has town buses! Routes NS1 and NS2 started on 18 October 2026. A bus comes every 30 minutes, 7 days a week. They go to the town centre, Ennis Hospital, and the bus and train station.",
+    "more": "NS1 goes between Ballymaley and Clarecastle. The buses are part of TFI (Transport for Ireland). Use the TFI Live app to see when the next bus comes.",
+    "sources": [
+      { "title": "TFI: New Ennis town bus service", "url": "https://www.transportforireland.ie/news/nta-announces-new-ennis-town-bus-service-connecting-communities-across-the-town-starts-18-oct/" },
+      { "title": "TFI: Ennis town services map", "url": "https://www.transportforireland.ie/plan-a-journey/network-maps/ennis-town-services/" }
+    ]
+  },
+  {
+    "id": "public-realm",
+    "title": "New streets in the town centre",
+    "titleUk": "Оновлені вулиці в центрі",
+    "status": "done",
+    "when": "2020 – 2026",
+    "lat": 52.8433,
+    "lon": -8.9828,
+    "easy": "The council made the old streets nicer and easier to walk on. Parnell Street is now only for people on foot. O'Connell Street, O'Connell Square, Cathedral Place and Barrack Square have new stone [[paving]], and better access for wheelchairs and buggies.",
+    "more": "Parnell Street and the small lanes (called “bow-ways”) were done in 2020–2021. The second part cost about €11.6 million and was finished in 2026.",
+    "sources": [
+      { "title": "Clare County Council: €11.6m Ennis Public Realm Project", "url": "https://clarecoco.ie/your-council/[news]/work-to-commence-on-11-6m-ennis-public-realm-project.html" },
+      { "title": "Ennis Municipal District minutes, June 2026", "url": "https://www.clarecoco.ie/council/about-the-council/municipal-districts/ennis-municipal-district/minutes-ennis-municipal-district-meeting-june-2026" },
+      { "title": "Clare Echo: Seating at top of Parnell Street (Sept 2026)", "url": "https://www.clareecho.ie/seating-at-top-of-parnell-street-would-top-off-towns-public-realm/" }
+    ]
+  },
+  {
+    "id": "library",
+    "title": "De Valera Library and Súil Gallery",
+    "titleUk": "Бібліотека де Валери і галерея Súil",
+    "status": "done",
+    "when": "Opened 15 November 2024",
+    "lat": 52.8459,
+    "lon": -8.9842,
+    "easy": "Ennis has a big new library. It opened in November 2024, next to glór. It has about 70,000 books and other items, and an art [[gallery]] called Súil.",
+    "more": "The old library on Harmony Row closed. The new building is on the Causeway Link. In Ireland, joining a public library is free.",
+    "sources": [
+      { "title": "Clare County Council: Taoiseach opens new County Library", "url": "https://clarecoco.ie/your-council/[news]/taoiseach-simon-harris-officially-opens-clare-s-new-county-library-and-cultural-centre.html" },
+      { "title": "Clare County Council: Site visit (70,000 items)", "url": "https://clarecoco.ie/your-council/[news]/site-visit-marks-milestone-in-development-of-new-library-and-arts-facility.html" }
+    ]
+  },
+  {
+    "id": "flood-defences",
+    "title": "Flood defences on the River Fergus",
+    "titleUk": "Захист від повеней на річці Фергус",
+    "status": "done",
+    "when": "2002 – 2022",
+    "easy": "In the past, Ennis had many [[floods]] — for example in 1989, 1995, 1999, 2004 and 2009. Between 2002 and 2022, three big flood [[defence]] projects were built along the river. They protect more than 1,100 homes.",
+    "more": "The last project, Ennis South, opened in June 2022. It added a new River Fergus walking and cycling path. Tip: before you rent a home near the river, check the flood map on floodinfo.ie.",
+    "sources": [
+      { "title": "Oireachtas: three flood relief schemes (2024)", "url": "https://www.oireachtas.ie/ga/debates/question/2024-04-30/264/" },
+      { "title": "gov.ie: Ennis South Flood Relief Scheme (1,100 homes)", "url": "https://www.gov.ie/en/office-of-public-works/press-releases/minister-kevin-boxer-moran-welcomes-the-commencement-of-works-on-the-river-fergus-ennis-south-flood-relief-scheme/" },
+      { "title": "Clare Champion: Flood relief works (River Fergus walk)", "url": "https://clarechampion.ie/flood-relief-works-will-help-ennis-reach-true-potential" },
+      { "title": "Clare Echo: past flood years", "url": "https://www.clareecho.ie/carey-clashes-boxer-ennis-south-flood-relief-scheme" }
+    ]
+  },
+  {
+    "id": "cloister",
+    "title": "The Cloister: a new “House of the People”",
+    "titleUk": "Будівля Cloister: новий «Дім громади»",
+    "status": "planned",
+    "when": "Money given April 2026",
+    "lat": 52.8458,
+    "lon": -8.9822,
+    "approx": true,
+    "easy": "The Cloister is an old building at 49 Abbey Street, from the 1600s. In April 2026 the government gave almost €7 million to repair it. The plan is a [[community]] centre called “Teach an Phobail” — “the house of the people”.",
+    "more": "The money comes from a scheme called THRIVE. It helps to save old buildings in town centres. We did not find a finish date yet.",
+    "sources": [
+      { "title": "Clare Live: Nearly €7 million for the Cloister (April 2026)", "url": "https://www.clarelive.ie/news/local-news/1896909/nearly-7-million-in-funding-announced-for-transformative-clare-renovation-project.html" },
+      { "title": "Clare County Council: Thrive Ennis", "url": "https://clarecoco.ie/services/towns/town-centre-first/thrive-ennis" }
+    ]
+  },
+  {
+    "id": "boys-school",
+    "title": "Old Boys' School site, Kilrush Road",
+    "titleUk": "Ділянка старої школи на Kilrush Road",
+    "status": "planned",
+    "when": "Land bought September 2025",
+    "lat": 52.83843,
+    "lon": -8.98819,
+    "approx": true,
+    "easy": "The old Ennis Boys' National School on Kilrush Road is empty. In September 2025, the Ennis 2040 company bought the land. They want to build homes, shops and offices there.",
+    "more": "The site is about 1.7 hectares. In May 2026 the council said it is one of the four main Ennis 2040 projects. We did not find a start date for building yet.",
+    "sources": [
+      { "title": "Clare Champion: Ennis 2040 buys Boys National School site", "url": "https://clarechampion.ie/ennis-2040-dac-acquire-vacant-ennis-boys-national-school-site/" },
+      { "title": "Ennis 2040: Kilrush Road site", "url": "https://ennis2040.ie/project/kilrush-road-ennis-co-clare/" }
+    ]
+  },
+  {
+    "id": "ennis-2040",
+    "title": "Ennis 2040: the new, smaller plan",
+    "titleUk": "Ennis 2040: новий, менший план",
+    "status": "planned",
+    "when": "Updated May 2026",
+    "easy": "Ennis 2040 is a long plan to help the town grow. In May 2026, after a review, the council made the plan smaller. Now it has four main projects: the old Boys' School site, Ashfield House, new [[affordable]] homes on Francis Street, and new homes at Claureen.",
+    "more": "The plan started in October 2021 with nine big projects. Some of them were not popular. We did not find full details yet for Ashfield House, Francis Street and Claureen. Check the news for updates.",
+    "sources": [
+      { "title": "Clare FM: Ennis 2040 focuses on four projects (May 2026)", "url": "https://www.clare.fm/news/mayor-of-ennis-expresses-confidence-ennis-2040-strategy-will-deliver-and-e10-million-loan-will-be-repaid/" },
+      { "title": "Clare Champion: Ennis 2040 retained with fewer projects", "url": "https://clarechampion.ie/ennis-2040-to-be-retained-with-smaller-number-of-projects-following-review/" }
+    ]
+  },
+  {
+    "id": "car-parks",
+    "title": "Abbey Street and Harvey's Quay car parks: plans stopped",
+    "titleUk": "Автостоянки Abbey Street і Harvey's Quay: плани скасовано",
+    "status": "cancelled",
+    "when": "Removed March 2026",
+    "easy": "Ennis 2040 wanted to put big new buildings on two car parks by the river. Many people did not like this, and some joined a silent march. In March 2025 the plans were [[paused]]. In March 2026 they were removed.",
+    "more": "A plan for a boardwalk at the Post Office Field was also removed. In October 2026, the Mayor of Ennis asked the council to study a new idea: a car park on an upper level at Abbey Street, with space under it for markets and events. It is only an idea for now.",
+    "sources": [
+      { "title": "Clare Echo: projects removed from Ennis 2040 (March 2026)", "url": "https://www.clareecho.ie/abbey-street-harveys-quay-post-office-field-projects-removed-from-ennis-2040-strategy/" },
+      { "title": "Clare Echo: upper-level car park idea (October 2026)", "url": "https://www.clareecho.ie/abbey-street-car-park-up-for-debate-again-as-upper-level-carpark-proposed/" }
+    ]
+  }
+]

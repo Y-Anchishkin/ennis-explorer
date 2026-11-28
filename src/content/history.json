@@ -1,0 +1,149 @@
+[
+  {
+    "id": "about-ennis",
+    "title": "Ennis: the island town",
+    "titleUk": "Енніс: місто на острові",
+    "easy": "Ennis is the main town of County Clare. About 28,000 people live here. The name comes from the Irish word “Inis”. It means [[island]]. The old town grew on land between two parts of the [[River Fergus]].",
+    "more": "The history of Ennis is closely connected with the O'Brien family. They were the [[kings]] of this area, called Thomond. They came from Brian Boru, a famous High King of Ireland. The main streets of the old town are O'Connell Street, Parnell Street and Abbey Street.",
+    "sources": [
+      { "title": "Wikipedia: Ennis", "url": "https://en.wikipedia.org/wiki/Ennis" },
+      { "title": "Wikivoyage: Ennis (population 2022)", "url": "https://en.wikivoyage.org/wiki/Ennis" }
+    ]
+  },
+  {
+    "id": "ennis-friary",
+    "title": "Ennis Friary",
+    "titleUk": "Францисканський монастир (Ennis Friary)",
+    "lat": 52.84603,
+    "lon": -8.98138,
+    "easy": "This is the oldest important building in Ennis. It is a [[friary]] — a home for [[monks]]. The O'Brien [[kings]] built it in the 1240s, so it is almost 800 years old. Today it is a [[ruin]] with no roof, but you can walk inside and see old stone [[carvings]].",
+    "more": "The friary is a [[National Monument]] of Ireland. The Office of Public Works (OPW) looks after it. The kings of Thomond were [[buried]] here. In 1828, when Daniel O'Connell won his election, people lit a big fire of hay on the friary [[tower]]. People on the hills saw it and lit more fires. So the good news travelled across all of Clare in one night.",
+    "visit": "Abbey Street, V95 AN28. Open from March to early November (in 2026: 13 March – 4 November). Adult €5, [[senior]] €4. Check dates on heritageireland.ie.",
+    "sources": [
+      { "title": "Heritage Ireland (Ennis Friary opening times and prices)", "url": "https://www.heritageireland.ie/en" },
+      { "title": "Wikipedia: Ennis Friary", "url": "https://en.wikipedia.org/wiki/Ennis_Friary" },
+      { "title": "Heritage Ireland: The bell tower", "url": "https://heritageireland.ie/articles/the-bell-tower/" }
+    ]
+  },
+  {
+    "id": "oconnell-monument",
+    "title": "O'Connell Monument",
+    "titleUk": "Пам'ятник О'Коннеллу",
+    "lat": 52.84438,
+    "lon": -8.98255,
+    "easy": "This tall stone [[column]] stands in O'Connell Square, in the centre of town. On top is Daniel O'Connell. In 1828 the people of Clare [[elected]] him to the British [[parliament]]. At that time, Catholics could not sit in parliament. His win helped to change the law one year later.",
+    "more": "The old Ennis [[courthouse]] (built in 1733) stood here. The result of the 1828 election was announced there. The monument was built from 1859 to 1863. The statue is cut from one block of [[limestone]] and weighs more than ten tons. Local people often meet “at the Monument” — it is the town's favourite meeting point.",
+    "sources": [
+      { "title": "Buildings of Ireland: O'Connell Monument", "url": "https://www.buildingsofireland.ie/buildings-search/building/20000001/oconnell-monument-oconnell-square-clonroad-beg-ennis-clare" },
+      { "title": "Lonely Planet: Daniel O'Connell Monument", "url": "https://www.lonelyplanet.com/ireland/county-clare/ennis/attractions/daniel-o-connell-monument/a/poi-sig/491700/359597" },
+      { "title": "Ennis Tidy Towns: Heritage of Ennis", "url": "https://ennistidytowns.com/?p=2013" }
+    ]
+  },
+  {
+    "id": "parnell-boycott",
+    "title": "Parnell Street and the word “boycott”",
+    "titleUk": "Вулиця Парнелла і слово «бойкот»",
+    "lat": 52.84395,
+    "lon": -8.98471,
+    "easy": "On 19 September 1880, the politician Charles Stewart Parnell gave a famous speech in Ennis. He told farmers: if a man takes a farm after another family was [[evicted]], do not talk to him and do not do business with him. A few days later, people in County Mayo did this to a man called Captain Boycott. This is how the English word “[[boycott]]” was born.",
+    "more": "Parnell was the leader of the Land League. It fought for the rights of [[tenant]] farmers, who paid [[rent]] to rich landowners. This street has his name. It is one of the oldest streets in Ennis — one house here is from around 1600. Today Parnell Street is a [[pedestrian]] street, with no cars.",
+    "sources": [
+      { "title": "Clare Champion: Parnell's boycott speech", "url": "https://clarechampion.ie/parnells-boycott-speech" },
+      { "title": "Encyclopedia.com: Call at Ennis for Agrarian Militancy", "url": "https://encyclopedia.com/international/encyclopedias-almanacs-transcripts-and-maps/call-ennis-agrarian-militancy" },
+      { "title": "Thrive Ennis heritage strategy (PDF)", "url": "https://towncentrefirst.ie/wp-content/uploads/2026/01/Thrive-Ennis-Urban-Strategy-.pdf" }
+    ]
+  },
+  {
+    "id": "clare-museum",
+    "title": "Clare Museum",
+    "titleUk": "Музей графства Клер",
+    "lat": 52.84416,
+    "lon": -8.98166,
+    "easy": "A small museum about the history of County Clare. It is free! Inside you can see old objects, maps and stories of Clare people. It is a good place to go on a rainy day.",
+    "more": "The museum opened in 2000. The building was once part of a [[convent]] of the Sisters of Mercy — it was their school and [[chapel]]. In summer (June to September), the Tourist Information office is in the same building.",
+    "visit": "Arthur's Row, V95 EC92. Open 9:30–17:00. October to May: Tuesday to Saturday. June to September: Monday to Saturday. Closed on Sundays and bank holiday weekends. Free.",
+    "sources": [
+      { "title": "Clare Museum: Visit", "url": "https://claremuseum.ie/visit" },
+      { "title": "Clare Museum: Our history", "url": "https://claremuseum.ie/about/our-history/" },
+      { "title": "Clare Museum brochure 2026 (PDF)", "url": "https://www.cliffsofmoher.ie/wp-content/uploads/2026/06/Clare-Museum-Glance-e-brochure.pdf" }
+    ]
+  },
+  {
+    "id": "ennis-cathedral",
+    "title": "Ennis Cathedral",
+    "titleUk": "Собор Святих Петра і Павла",
+    "lat": 52.84164,
+    "lon": -8.9833,
+    "easy": "This big church on O'Connell Street is the Cathedral of Saints Peter and Paul. It is a Catholic church. People started to use it in 1842.",
+    "more": "The land for the church was given in 1828 — the same year as O'Connell's election. The church became a full [[cathedral]] in 1990. In 1995 there was a fire. The inside was repaired by the end of 1996.",
+    "sources": [
+      { "title": "Wikipedia: Ennis Cathedral", "url": "https://en.wikipedia.org/wiki/Ennis_Cathedral" }
+    ]
+  },
+  {
+    "id": "courthouse",
+    "title": "The Courthouse and de Valera",
+    "titleUk": "Будівля суду і де Валера",
+    "lat": 52.84873,
+    "lon": -8.98043,
+    "easy": "This big grey building with [[columns]] is the Courthouse. It was finished around 1850. In front of it there is a statue of Éamon de Valera. He was a very important Irish politician, and later the President of Ireland.",
+    "more": "De Valera was a [[TD]] for Clare for many years, starting in 1917. That is why Clare people remember him so well. The [[sculptor]] Jim Connolly made the statue, and it was put here in 1981. On the grass outside, there is an old Russian [[cannon]] from the Crimean War.",
+    "sources": [
+      { "title": "Wikipedia: Ennis Courthouse", "url": "https://en.wikipedia.org/wiki/Ennis_Courthouse" },
+      { "title": "Courts Service: Ennis Courthouse", "url": "https://courts.ie/ennis-courthouse" },
+      { "title": "Wikipedia: Éamon de Valera", "url": "https://en.wikipedia.org/wiki/%C3%89amon_de_Valera" }
+    ]
+  },
+  {
+    "id": "clare-abbey",
+    "title": "Clare Abbey",
+    "titleUk": "Абатство Клер",
+    "lat": 52.82905,
+    "lon": -8.96893,
+    "easy": "Clare Abbey is a big [[ruin]] next to the River Fergus, at the south-east edge of town. Donal Mór O'Brien, King of Thomond, started it in 1189. [[Monks]] lived and prayed here for about 350 years.",
+    "more": "It was the largest and most important Augustinian [[abbey]] in County Clare. In 1278 there was a terrible battle here between two parts of the O'Brien family. The abbey was closed in 1543. It is at the end of a narrow small road. There are no guides.",
+    "sources": [
+      { "title": "Heritage Ireland: Clare Augustinian Abbey", "url": "https://heritageireland.ie/unguided-sites/clare-augustinian-abbey/" },
+      { "title": "Wikipedia: Clare Abbey", "url": "https://en.wikipedia.org/wiki/Clare_Abbey" }
+    ]
+  },
+  {
+    "id": "west-clare-railway",
+    "title": "The West Clare Railway",
+    "titleUk": "Західно-Клерська залізниця",
+    "lat": 52.83916,
+    "lon": -8.9753,
+    "easy": "From 1887 to 1961, a small train ran from Ennis to the west coast — to Kilrush and Kilkee. It was often late! A famous songwriter, Percy French, wrote a funny song about it, called “Are Ye Right There Michael?”.",
+    "more": "This [[railway]] was narrow — smaller than normal trains. In 1896 Percy French was late for his own show in Kilkee, because the train was slow. He took the railway company to [[court]] in Ennis, and in 1897 he won £10. Today Ennis station is still open. Trains go to Limerick and Galway.",
+    "sources": [
+      { "title": "Clare County Library: West Clare Railway", "url": "https://clarelibrary.ie/eolas/coclare/songs/cmc/west_clare_railway_msflanagan.htm" },
+      { "title": "Wikipedia: West Clare Railway", "url": "https://en.wikipedia.org/wiki/West_Clare_Railway" },
+      { "title": "Irish Rail: Ennis station", "url": "https://www.irishrail.ie/en-ie/station/ennis" }
+    ]
+  },
+  {
+    "id": "cusack-park",
+    "title": "Cusack Park",
+    "titleUk": "Стадіон Кьюсак Парк",
+    "lat": 52.84631,
+    "lon": -8.97866,
+    "easy": "Cusack Park is the big sports ground of County Clare. People play [[hurling]] and Gaelic football here. It opened in 1936. The name comes from Michael Cusack, the man who started the GAA (Gaelic Athletic Association).",
+    "more": "The GAA is the biggest sports organisation in Ireland. Hurling is a very fast game. Players use a wooden stick, called a [[hurley]], and a small ball. Clare people love hurling — try to see a match here!",
+    "sources": [
+      { "title": "Wikipedia: Cusack Park (Ennis)", "url": "https://en.wikipedia.org/wiki/Cusack_Park_(Ennis)" }
+    ]
+  },
+  {
+    "id": "music-town",
+    "title": "Music town: glór and the Fleadh",
+    "titleUk": "Місто музики: glór і фестиваль Флє",
+    "lat": 52.84465,
+    "lon": -8.97705,
+    "easy": "Ennis is famous for Irish [[traditional music]]. In many pubs, musicians play together in the evening. This is called a [[session]]. glór is the town's arts centre, with concerts and shows.",
+    "more": "The biggest Irish music festival, Fleadh Cheoil na hÉireann, came to Ennis in 1956, 1977, 2016 and 2017. In 2016, about 400,000 people visited the town in nine days!",
+    "sources": [
+      { "title": "Wikipedia: List of Fleadh Cheoil venues", "url": "https://en.wikipedia.org/wiki/List_of_venues_for_All-Ireland_Fleadh_Cheoil_na_h%C3%89ireann" },
+      { "title": "Wikipedia: Fleadh Cheoil", "url": "https://en.wikipedia.org/wiki/Fleadh_Cheoil" }
+    ]
+  }
+]
