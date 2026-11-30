@@ -17,7 +17,7 @@ A PWA (installable web app) that helps two **new residents of Ennis, Co. Clare**
 ## Tech
 - TypeScript (strict) + Vite + Leaflet (OpenStreetMap tiles) + `vite-plugin-pwa` (Workbox). No framework, plain DOM.
 - `src/main.ts`: tabs, screens, the bottom sheet (stories, word pop-ups with a "‹ Back" stack), click handling (one delegated listener).
-- `src/map.ts`: map, layers, pins, "Where am I?". The Leaflet pop-up buttons have their own listener, because Leaflet stops click propagation.
+- `src/map.ts`: map, layers, pins, "Where am I?". Buttons inside Leaflet pop-ups are handled by the same delegated click listener in `main.ts`. Do not add a second listener for them: in v1 a `popupopen` listener did this too, and "Read more" opened the story more than once (bug B5).
 - `src/text.ts`: `richText()` escapes HTML and turns `[[word]]` into green `.word` buttons.
 - `src/speech.ts`: 🔊 uses the phone's `speechSynthesis` (en-IE / en-GB voice).
 - `src/storage.ts`: safe `localStorage` (saved words, layers, text size, Ukrainian hints, welcome seen).
