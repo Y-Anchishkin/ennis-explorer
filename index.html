@@ -8,6 +8,7 @@
     <meta name="theme-color" content="#1f5f4a" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-title" content="Ennis" />
   </head>
@@ -29,6 +30,7 @@
     <main id="content">
       <section id="tab-map" class="tab tab-map" hidden>
         <div id="layer-chips" class="layer-chips" role="group" aria-label="Map layers"></div>
+        <button type="button" id="chips-more" class="chips-more" aria-label="More map layers" hidden>›</button>
         <div id="map" class="map" role="application" aria-label="Map of Ennis"></div>
         <div class="map-buttons">
           <button type="button" id="btn-locate" class="fab" aria-label="Show where I am">📍 Where am I?</button>

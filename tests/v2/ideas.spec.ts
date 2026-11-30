@@ -1,11 +1,10 @@
-import { test, expect, bug } from '../fixtures';
+import { test, expect } from '../fixtures';
 import { tapArea } from './helpers';
 
 // Tests for the improvement ideas the owner approved on 30 Nov 2026.
-// They FAIL on v1 on purpose (marked with bug('…')).
+// They failed on v1 and pass since the v2 fixes (30 Nov 2026).
 
 test('I1: the phone Back button closes the open story and stays in the app', async ({ app, page }) => {
-  bug('I1');
   await app.open('history');
   await page.locator('#tab-history [data-id="ennis-friary"]').click();
   await expect(app.sheet.root).toBeVisible();
@@ -17,7 +16,6 @@ test('I1: the phone Back button closes the open story and stays in the app', asy
 });
 
 test('I2: "‹ Back" from a word returns to the same place in the story', async ({ app, page }) => {
-  bug('I2');
   await app.open('history');
   await page.locator('#tab-history [data-id="ennis-friary"]').click();
   await app.sheet.body.locator('[data-more]').click();
@@ -35,12 +33,25 @@ test('I2: "‹ Back" from a word returns to the same place in the story', async 
   await expect.poll(scrollTop).toBeLessThanOrEqual(before + 5);
 });
 
-// I3 (show that more layer chips exist): the test is written together with the fix,
-// because it depends on the design we choose (fade + arrow, or two rows).
-test.fixme('I3: the person can see that more layer chips exist', async () => {});
+test('I3: a "›" button shows that more layer chips exist, and scrolls to them', async ({ app, page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' }); // instant scrolling, so each tap finishes at once
+  await app.open('map');
+  const more = page.getByRole('button', { name: 'More map layers' });
+  const lastChip = app.layerChip('shops');
+  await expect(more).toBeVisible();
+  await expect(lastChip).not.toBeInViewport({ ratio: 0.9 });
+
+  // Tap "›" until the last chip is visible; then the button hides itself
+  for (let i = 0; i < 6 && (await more.isVisible()); i++) {
+    await more.click();
+    // let the app react to the scroll (it may hide the button) before we look again
+    await page.evaluate(() => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r))));
+  }
+  await expect(lastChip).toBeInViewport();
+  await expect(more).toBeHidden();
+});
 
 test('I4: after "Show defibrillators", the active layer chip is on screen', async ({ app, page }) => {
-  bug('I4');
   await app.open('safety');
   await page.locator('#tab-safety [data-layer-on="aed"]').click();
   const chip = page.locator('[data-layer-toggle="aed"]');
@@ -49,7 +60,6 @@ test('I4: after "Show defibrillators", the active layer chip is on screen', asyn
 });
 
 test('I5: Practice with only 1 saved word offers to practise all words', async ({ app, page }) => {
-  bug('I5');
   await page.addInitScript(() => localStorage.setItem('ennis-explorer:savedWords', JSON.stringify(['friary'])));
   await app.open('words');
   await page.locator('#btn-practice').click();
@@ -57,7 +67,6 @@ test('I5: Practice with only 1 saved word offers to practise all words', async (
 });
 
 test('I6: the phone number in a map pop-up is a big button', async ({ app, page }) => {
-  bug('I6');
   // Open the Garda Station pop-up through Safety → 🗺️ Map (it centres the pin)
   await app.open('safety');
   await page.locator('#tab-safety [data-show-map="help"][data-id="garda"]').click();
@@ -70,7 +79,6 @@ test('I6: the phone number in a map pop-up is a big button', async ({ app, page 
 // I7 is covered by the B1 tests for "Where is this from?" and source links.
 
 test('I8: the page has the mobile-web-app-capable meta tag', async ({ page }) => {
-  bug('I8');
   await page.goto('/');
   await expect(page.locator('meta[name="mobile-web-app-capable"]')).toHaveAttribute('content', 'yes');
 });

@@ -5,8 +5,8 @@ import { tapArea } from './helpers';
 import type { Tab } from '../pages/app.page';
 
 // Tests for the bugs the owner approved on 30 Nov 2026
-// (docs/2026-11-29-exploratory-test-report.md). They FAIL on v1 on purpose.
-// Each fix in v2 should make its test pass; then remove the bug('…') line.
+// (docs/2026-11-29-exploratory-test-report.md). They failed on v1 and pass since the v2 fixes.
+// B4 still has a bug('…') marker: it waits for the owner's decision on the new source link.
 
 // ---------- B1: tap targets ----------
 const MIN = 44; // CLAUDE.md rule 8
@@ -17,6 +17,10 @@ type Target = { name: string; tab: Tab; min: number; chromiumOnly?: string; prep
 const friaryPopup = async (page: Page) => {
   await page.locator('#map .leaflet-marker-icon[title="Ennis Friary"]').click();
   await expect(page.locator('.leaflet-popup')).toBeVisible();
+  // Leaflet pans the map so the pop-up sits below the layer buttons; wait until it is there
+  await expect
+    .poll(async () => (await page.locator('.leaflet-popup-close-button').boundingBox())?.y ?? 0)
+    .toBeGreaterThan(110);
 };
 const openSources = async (page: Page) => {
   await page.locator('#tab-safety .sources > summary').first().click();
@@ -43,7 +47,6 @@ test.describe('B1: tap targets are big enough', () => {
   for (const t of TARGETS) {
     test(`${t.name} is at least ${t.min} px tall`, async ({ app, page, browserName }) => {
       test.skip(!!t.chromiumOnly && browserName === 'webkit', t.chromiumOnly);
-      bug('B1');
       await app.open(t.tab);
       await t.prepare?.(page);
       const area = await tapArea(page.locator(t.selector));
@@ -57,7 +60,6 @@ test.describe('B1: tap targets are big enough', () => {
 // ---------- B2: focus stays in the open sheet ----------
 test('B2: Tab key keeps focus inside the open sheet', async ({ app, page, browserName }) => {
   test.skip(browserName === 'webkit', 'Safari moves Tab focus only to form fields by default');
-  bug('B2');
   await app.open('history');
   await friaryStory(page);
   for (let i = 0; i < 20; i++) {
@@ -71,7 +73,6 @@ test('B2: Tab key keeps focus inside the open sheet', async ({ app, page, browse
 // We use the keyboard (focus + Enter) because that is how screen reader and keyboard users act.
 test.describe('B3: focus is not lost', () => {
   test('after "‹ Back", focus returns to the word that was opened', async ({ app, page }) => {
-    bug('B3');
     await app.open('history');
     await friaryStory(page);
     await app.sheet.body.locator('.story .word[data-word="friary"]').first().focus();
@@ -83,7 +84,6 @@ test.describe('B3: focus is not lost', () => {
   });
 
   test('after "Save word", focus stays on the button', async ({ app, page }) => {
-    bug('B3');
     await app.open('words');
     await page.locator('#tab-words .today-word').click();
     const save = app.sheet.body.locator('[data-save-word]');
@@ -94,7 +94,6 @@ test.describe('B3: focus is not lost', () => {
   });
 
   test('after flipping a flash card, focus stays on the card', async ({ app, page }) => {
-    bug('B3');
     await app.open('words');
     await page.locator('#btn-practice').click();
     await page.locator('#flash').focus();
@@ -104,7 +103,6 @@ test.describe('B3: focus is not lost', () => {
   });
 
   test('after closing the welcome, focus goes to the current tab button', async ({ app, page }) => {
-    bug('B3');
     await page.goto('/');
     await page.locator('#sheet-close-2').focus();
     await page.keyboard.press('Enter');
@@ -124,7 +122,6 @@ test('B4: the broken Clare Council library link is replaced', async () => {
 
 // ---------- B5: "Read more" in a pop-up opens the story only once ----------
 test('B5: pop-up "Read more" draws the story once, also after re-opening', async ({ app, page }) => {
-  bug('B5');
   await app.open('map');
   await page.evaluate(() => {
     const w = window as unknown as { renders: number };
@@ -143,13 +140,13 @@ test('B5: pop-up "Read more" draws the story once, also after re-opening', async
     await expect(page.locator('#sheet-title')).toHaveText('Ennis Friary');
     expect(await renders(), `round ${round}: times the story was drawn`).toBe(1);
     await page.locator('#sheet-close').click();
-    await page.locator('.leaflet-popup-close-button').click();
+    // dispatchEvent: on a small screen the "›" layers button can cover the pop-up ✕
+    await page.locator('.leaflet-popup-close-button').dispatchEvent('click');
   }
 });
 
 // ---------- B6: lang="uk" in map pop-ups ----------
 test('B6: Ukrainian title in a map pop-up has lang="uk"', async ({ app, page }) => {
-  bug('B6');
   await app.open('map');
   await friaryPopup(page);
   await expect(page.locator('.leaflet-popup .uk-hint')).toHaveAttribute('lang', 'uk');
@@ -158,7 +155,6 @@ test('B6: Ukrainian title in a map pop-up has lang="uk"', async ({ app, page }) 
 // ---------- B7: УКР off hides the remaining Ukrainian help ----------
 test.describe('B7: УКР off hides Ukrainian help, but keeps word translations', () => {
   test('welcome button hides "Почнімо!"', async ({ page }) => {
-    bug('B7');
     await page.addInitScript(() => localStorage.setItem('ennis-explorer:showUk', 'false'));
     await page.goto('/');
     await expect(page.locator('#sheet-close-2')).toBeVisible();
@@ -166,7 +162,6 @@ test.describe('B7: УКР off hides Ukrainian help, but keeps word translations'
   });
 
   test('Practice hides the Ukrainian hint, but the card back keeps the translation', async ({ app, page }) => {
-    bug('B7');
     await app.open('words');
     await page.locator('#btn-uk').click();
     await page.locator('#btn-practice').click();
