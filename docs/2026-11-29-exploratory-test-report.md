@@ -160,8 +160,8 @@ All approved items are fixed on the `v2` branch, and each has a passing test in 
 | I8 | Added `<meta name="mobile-web-app-capable">`. |
 | Extra | Map pop-ups open below the layer bar, so the "›" button never covers them. |
 
-**B4 is still open (owner decision).** The old council press release was removed, and there is no new address for it. Proposed replacement sources:
+**B4 fixed (owner approved on 30 Nov 2026).** The old council press release was removed, and there is no new address for it. It was replaced with these sources:
 - Clare County Council, *Annual Report 2024*, page 72: "officially opened by an Taoiseach, Simon Harris on 15th November". https://www.clarecoco.ie/sites/default/files/2025-10/annual-report-2024-58430.pdf
 - Clare County Council, *Library Service*: "Library membership is free of charge to all". https://www.clarecoco.ie/arts-culture-and-libraries/library/library-service
 
-Neither page names the "Causeway Link" or "Harmony Row", so those details lose their source. Screenshots: `docs/2026-11-30-v2-screenshots/`.
+Neither page names the "Causeway Link" or "Harmony Row", so those details were removed from `developments.json` and `newcomers.json`. The "Site visit" link now uses its final address. Screenshots: `docs/2026-11-30-v2-screenshots/`.

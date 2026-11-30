@@ -1,12 +1,12 @@
 import { readFileSync, readdirSync } from 'node:fs';
 import type { Page } from '@playwright/test';
-import { test, expect, bug } from '../fixtures';
+import { test, expect } from '../fixtures';
 import { tapArea } from './helpers';
 import type { Tab } from '../pages/app.page';
 
 // Tests for the bugs the owner approved on 30 Nov 2026
 // (docs/2026-11-29-exploratory-test-report.md). They failed on v1 and pass since the v2 fixes.
-// B4 still has a bug('…') marker: it waits for the owner's decision on the new source link.
+// B4 was fixed with new official sources, approved by the owner on 30 Nov 2026.
 
 // ---------- B1: tap targets ----------
 const MIN = 44; // CLAUDE.md rule 8
@@ -113,7 +113,6 @@ test.describe('B3: focus is not lost', () => {
 
 // ---------- B4: broken source link ----------
 test('B4: the broken Clare Council library link is replaced', async () => {
-  bug('B4');
   const broken = 'taoiseach-simon-harris-officially-opens-clare-s-new-county-library-and-cultural-centre';
   const dir = 'src/content';
   const users = readdirSync(dir).filter((f) => readFileSync(`${dir}/${f}`, 'utf8').includes(broken));

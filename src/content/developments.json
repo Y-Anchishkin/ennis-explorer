@@ -37,10 +37,11 @@
     "lat": 52.8459,
     "lon": -8.9842,
     "easy": "Ennis has a big new library. It opened in November 2024, next to glór. It has about 70,000 books and other items, and an art [[gallery]] called Súil.",
-    "more": "The old library on Harmony Row closed. The new building is on the Causeway Link. In Ireland, joining a public library is free.",
+    "more": "Many more people now use the library: in November 2024 there were about 19,000 visits. Joining Clare libraries is free.",
     "sources": [
-      { "title": "Clare County Council: Taoiseach opens new County Library", "url": "https://clarecoco.ie/your-council/[news]/taoiseach-simon-harris-officially-opens-clare-s-new-county-library-and-cultural-centre.html" },
-      { "title": "Clare County Council: Site visit (70,000 items)", "url": "https://clarecoco.ie/your-council/[news]/site-visit-marks-milestone-in-development-of-new-library-and-arts-facility.html" }
+      { "title": "Clare County Council: Annual Report 2024 (page 72, library opened by the Taoiseach)", "url": "https://www.clarecoco.ie/sites/default/files/2025-10/annual-report-2024-58430.pdf" },
+      { "title": "Clare County Council: Site visit (70,000 items)", "url": "https://www.clarecoco.ie/council/newsroom/news/2024/site-visit-marks-milestone-in-development-new-library-and-arts-facility" },
+      { "title": "Clare County Council: Library Service (membership is free)", "url": "https://www.clarecoco.ie/arts-culture-and-libraries/library/library-service" }
     ]
   },
   {
