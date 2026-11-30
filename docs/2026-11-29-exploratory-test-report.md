@@ -138,3 +138,30 @@ I found **7 bugs** (none critical) and **8 improvement ideas**. Most bugs are ab
 | I8 | `mobile-web-app-capable` meta tag | Idea | Fix | |
 
 Triage done by the owner on 30 Nov 2026.
+
+## v2 status (30 Nov 2026)
+
+All approved items are fixed on the `v2` branch, and each has a passing test in `tests/v2/`, except B4.
+
+| ID | Fix |
+|---|---|
+| B1 / I7 | Invisible tap areas (`::after`, padding) on the top buttons, layer chips, small buttons and 📞 links. Pins have a 48 px tap box. Zoom buttons and the pop-up ✕ are 44 px. Source links are 44 px rows. Green words get about 36 px of tap area, and story text has more space between lines (line-height 2). |
+| B2 | The page behind the sheet is `inert`, and Tab / Shift+Tab loop inside the sheet. |
+| B3 | Focus returns to the tapped word after "‹ Back". "Save word" updates the same button. Practice updates only the card. Closing the welcome focuses the current tab. |
+| B5 | Removed the extra `popupopen` listener. One click handler opens the story once. |
+| B6 | `lang="uk"` on Ukrainian titles in pop-ups. |
+| B7 | УКР off hides the Practice hint and "Почнімо!". Word translations stay (owner decision). |
+| I1 | Opening a sheet adds a history entry, so the phone's Back button closes it. (The welcome sheet has no entry, because browsers skip entries added before the first tap.) |
+| I2 | "‹ Back" restores the story's scroll position. |
+| I3 | A "›" button and a fade show that more layers exist. The button scrolls the row and hides at the end. |
+| I4 | After "Show pharmacies / defibrillators / on map", the layer chip scrolls into view. |
+| I5 | With 1–2 saved words, Practice offers "Practise all words". |
+| I6 | The phone number in map pop-ups is a big 📞 button. |
+| I8 | Added `<meta name="mobile-web-app-capable">`. |
+| Extra | Map pop-ups open below the layer bar, so the "›" button never covers them. |
+
+**B4 is still open (owner decision).** The old council press release was removed, and there is no new address for it. Proposed replacement sources:
+- Clare County Council, *Annual Report 2024*, page 72: "officially opened by an Taoiseach, Simon Harris on 15th November". https://www.clarecoco.ie/sites/default/files/2025-10/annual-report-2024-58430.pdf
+- Clare County Council, *Library Service*: "Library membership is free of charge to all". https://www.clarecoco.ie/arts-culture-and-libraries/library/library-service
+
+Neither page names the "Causeway Link" or "Harmony Row", so those details lose their source. Screenshots: `docs/2026-11-30-v2-screenshots/`.
