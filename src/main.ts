@@ -63,15 +63,19 @@ const TABS: { id: Tab; icon: string; label: string; labelUk: string }[] = [
   { id: 'words', icon: '📖', label: 'Words', labelUk: 'Слова' },
 ];
 
+let currentTab: Tab = 'map';
+
 function showTab(tab: Tab) {
   stopSpeaking();
+  currentTab = tab;
   for (const t of TABS) {
     $(`#tab-${t.id}`).hidden = t.id !== tab;
     $(`[data-tab="${t.id}"]`).setAttribute('aria-current', t.id === tab ? 'page' : 'false');
   }
   if (tab === 'map') {
-    initMap($('#map'), openStory);
+    initMap($('#map'));
     requestAnimationFrame(refreshSize);
+    requestAnimationFrame(updateChipsMore);
   } else {
     window.scrollTo(0, 0);
   }
@@ -83,35 +87,94 @@ function history_replace(tab: Tab) {
 
 // ---------- The sheet (pop-up panel from the bottom) ----------
 const sheet = () => $('#sheet');
+const sheetPanel = () => $('.sheet');
 let lastFocus: HTMLElement | null = null;
-// When a word opens from inside a story, we remember the story, so "Back" can return to it.
-const sheetStack: string[] = [];
+// The element the person tapped last (set by the click handler). Used to return focus after "Back".
+let opener: HTMLElement | null = null;
+// When a word opens from inside a story, we remember the story, so "Back" can return to it:
+// its HTML, where it was scrolled to (I2) and which word was tapped (B3).
+const sheetStack: { html: string; scrollTop: number; focusIndex: number }[] = [];
+// true while the open sheet has its own entry in the browser history (I1: phone Back closes it)
+let sheetInHistory = false;
 
-function openSheet(html: string, keepPrevious = false) {
+// B2: while the sheet is open, the page behind it can't be focused or tapped
+const BEHIND_SHEET = ['.skip', '.topbar', '#offline', 'main', '#nav'];
+function setPageInert(inert: boolean) {
+  for (const sel of BEHIND_SHEET) document.querySelector<HTMLElement>(sel)?.toggleAttribute('inert', inert);
+}
+
+function openSheet(html: string, keepPrevious = false, addHistoryEntry = true) {
+  const body = $('#sheet-body');
   if (keepPrevious && !sheet().hidden) {
-    sheetStack.push($('#sheet-body').innerHTML);
+    const all = [...body.querySelectorAll('*')];
+    sheetStack.push({ html: body.innerHTML, scrollTop: sheetPanel().scrollTop, focusIndex: opener ? all.indexOf(opener) : -1 });
     html = `<button type="button" class="btn btn-ghost btn-small back-btn" id="sheet-back">‹ Back <span class="uk-hint-inline" lang="uk">Назад</span></button>` + html;
   } else {
-    if (sheet().hidden) lastFocus = document.activeElement as HTMLElement | null;
+    if (sheet().hidden) {
+      lastFocus = document.activeElement as HTMLElement | null;
+      // Browsers skip history entries added before the person tapped anything (the welcome),
+      // so Back would leave the app. Only add one after a tap.
+      if (addHistoryEntry) {
+        window.history.pushState({ sheet: true }, '');
+        sheetInHistory = true;
+      }
+    }
     sheetStack.length = 0;
   }
-  $('#sheet-body').innerHTML = html;
+  body.innerHTML = html;
   sheet().hidden = false;
+  sheetPanel().scrollTop = 0;
   document.body.classList.add('sheet-open');
+  setPageInert(true);
   $('#sheet-close').focus();
 }
 function sheetBack() {
   const prev = sheetStack.pop();
   if (prev === undefined) return closeSheet();
-  $('#sheet-body').innerHTML = prev;
-  $('#sheet-body').parentElement!.scrollTop = 0;
+  const body = $('#sheet-body');
+  body.innerHTML = prev.html;
+  sheetPanel().scrollTop = prev.scrollTop;
+  const target = body.querySelectorAll<HTMLElement>('*')[prev.focusIndex];
+  (target ?? $('#sheet-close')).focus({ preventScroll: true });
 }
-function closeSheet() {
+/** keepHistoryEntry: used when we leave the sheet to go to another tab ("Show on map"). */
+function closeSheet(opts: { fromHistory?: boolean; keepHistoryEntry?: boolean } = {}) {
+  if (sheet().hidden) return;
   stopSpeaking();
   sheetStack.length = 0;
   sheet().hidden = true;
   document.body.classList.remove('sheet-open');
-  lastFocus?.focus();
+  setPageInert(false);
+  if (sheetInHistory && !opts.fromHistory && !opts.keepHistoryEntry) window.history.back();
+  sheetInHistory = false;
+  // B3: return focus to what opened the sheet; if that is gone or hidden, to the current tab button
+  const back = lastFocus && lastFocus !== document.body && lastFocus.isConnected && lastFocus.getClientRects().length ? lastFocus : null;
+  (back ?? $(`[data-tab="${currentTab}"]`)).focus();
+}
+
+// I1: the phone's Back button closes the sheet instead of leaving the app
+window.addEventListener('popstate', () => {
+  if (!sheet().hidden) return closeSheet({ fromHistory: true });
+  const fromHash = location.hash.slice(1) as Tab;
+  if (TABS.some((t) => t.id === fromHash) && fromHash !== currentTab) showTab(fromHash);
+});
+
+// B2: keep keyboard focus inside the open sheet (Tab after the last control goes back to the first)
+function trapFocus(e: KeyboardEvent) {
+  const items = [...$('.sheet').querySelectorAll<HTMLElement>('button, a[href], summary, [tabindex]:not([tabindex="-1"])')].filter(
+    (el) => (el.checkVisibility ? el.checkVisibility() : el.getClientRects().length > 0),
+  );
+  if (!items.length) return;
+  const first = items[0];
+  const last = items[items.length - 1];
+  const active = document.activeElement;
+  if (e.shiftKey && (active === first || !$('.sheet').contains(active))) {
+    e.preventDefault();
+    last.focus();
+  } else if (!e.shiftKey && (active === last || !$('.sheet').contains(active))) {
+    e.preventDefault();
+    first.focus();
+  }
 }
 
 const STATUS: Record<DevStatus, { label: string; uk: string; icon: string }> = {
@@ -349,43 +412,81 @@ function renderWords() {
 }
 
 // Flash cards: English first, tap to see the meaning
-function startPractice() {
-  const pool = words.glossary.filter((w) => savedWords.has(w.en));
+const FEW_WORDS = 3;
+function startPractice(useAll = false) {
+  const pool = useAll ? [] : words.glossary.filter((w) => savedWords.has(w.en));
   const list = (pool.length ? pool : words.glossary).slice().sort(() => Math.random() - 0.5);
   let i = 0;
   let flipped = false;
+  // I5: with only 1–2 saved words, offer to practise all words
+  const few =
+    pool.length > 0 && pool.length < FEW_WORDS
+      ? `<p class="small">You have only ${pool.length} saved word${pool.length === 1 ? '' : 's'}.</p>
+         <button type="button" class="btn btn-ghost btn-small" id="flash-all">🃏 Practise all words <span class="uk-hint-inline" lang="uk">Усі слова</span></button>`
+      : '';
+  openSheet(`
+    <h2 id="sheet-title">Practice <span class="uk-hint-inline" lang="uk">Повторення</span></h2>
+    ${few}
+    <p class="small" id="flash-count"></p>
+    <button type="button" class="flashcard" id="flash" aria-live="polite"></button>
+    <div class="actions">
+      ${canSpeak ? `<button type="button" class="btn btn-ghost" id="flash-say" data-slow>🔊 Listen</button>` : ''}
+      <button type="button" class="btn" id="flash-next">Next ›</button>
+    </div>`);
+  // B3: only the card content changes, so focus stays on the card or the Next button
   const draw = () => {
     const w = list[i];
-    openSheet(`
-      <h2 id="sheet-title">Practice <span class="uk-hint-inline" lang="uk">Повторення</span></h2>
-      <p class="small">${i + 1} / ${list.length}</p>
-      <button type="button" class="flashcard" id="flash" aria-live="polite">
-        <span class="flash-en">${esc(w.en)}</span>
-        ${flipped ? `<span class="flash-uk" lang="uk">${esc(w.uk)}</span><span class="flash-simple">${esc(w.simple)}</span>` : '<span class="small">Tap to see the meaning <span lang="uk">· Торкніться, щоб побачити переклад</span></span>'}
-      </button>
-      <div class="actions">
-        ${canSpeak ? `<button type="button" class="btn btn-ghost" data-say="${esc(w.en)}" data-slow>🔊 Listen</button>` : ''}
-        <button type="button" class="btn" id="flash-next">Next ›</button>
-      </div>`);
-    $('#flash').addEventListener('click', () => {
-      flipped = !flipped;
-      draw();
-    });
-    $('#flash-next').addEventListener('click', () => {
-      i = (i + 1) % list.length;
-      flipped = false;
-      draw();
-    });
+    $('#flash-count').textContent = `${i + 1} / ${list.length}`;
+    document.querySelector<HTMLElement>('#flash-say')?.setAttribute('data-say', w.en);
+    $('#flash').innerHTML = `<span class="flash-en">${esc(w.en)}</span>
+      ${
+        flipped
+          ? `<span class="flash-uk" lang="uk">${esc(w.uk)}</span><span class="flash-simple">${esc(w.simple)}</span>`
+          : '<span class="small">Tap to see the meaning <span class="uk-hint-inline" lang="uk">· Торкніться, щоб побачити переклад</span></span>'
+      }`;
   };
+  $('#flash').addEventListener('click', () => {
+    flipped = !flipped;
+    draw();
+  });
+  $('#flash-next').addEventListener('click', () => {
+    i = (i + 1) % list.length;
+    flipped = false;
+    draw();
+  });
+  document.querySelector('#flash-all')?.addEventListener('click', () => startPractice(true));
   draw();
 }
 
 // ---------- Map screen ----------
 function renderMapControls() {
-  $('#layer-chips').innerHTML = LAYERS.map(
+  const scroller = $('#layer-chips');
+  const left = scroller.scrollLeft;
+  scroller.innerHTML = LAYERS.map(
     (l) => `<button type="button" class="layer-chip" data-layer-toggle="${l.id}" aria-pressed="${isLayerOn(l.id)}" style="--pin:${l.color}">
       ${l.icon} ${l.label}<span class="uk-hint-inline" lang="uk">${l.labelUk}</span></button>`,
   ).join('');
+  scroller.scrollLeft = left;
+  updateChipsMore();
+}
+
+// I3: show a fade and a "›" button when more layer chips are hidden on the right
+function updateChipsMore() {
+  const scroller = $('#layer-chips');
+  const more = scroller.scrollWidth - scroller.clientWidth - scroller.scrollLeft > 4;
+  scroller.classList.toggle('has-more', more);
+  $('#chips-more').hidden = !more;
+}
+
+// I4: scroll the row so the chip of a layer is visible (without moving the page)
+function showChip(id: LayerId) {
+  const scroller = $('#layer-chips');
+  const chip = scroller.querySelector<HTMLElement>(`[data-layer-toggle="${id}"]`);
+  if (!chip) return;
+  scroller.style.scrollBehavior = 'auto';
+  scroller.scrollLeft = chip.offsetLeft - (scroller.clientWidth - chip.offsetWidth) / 2;
+  scroller.style.scrollBehavior = '';
+  updateChipsMore();
 }
 
 function toast(msg: string) {
@@ -411,9 +512,10 @@ window.addEventListener('beforeinstallprompt', (e) => {
 document.addEventListener('click', (ev) => {
   const t = ev.target as HTMLElement;
   const el = t.closest<HTMLElement>(
-    '[data-tab],[data-open],[data-word],[data-say],[data-more],[data-show-map],[data-save-word],[data-layer-toggle],[data-layer-on],#btn-practice,#btn-install,#sheet-back,#btn-uk,#btn-text,#btn-locate,#btn-centre,#sheet-close,.sheet-backdrop',
+    '[data-tab],[data-open],[data-word],[data-say],[data-more],[data-show-map],[data-save-word],[data-layer-toggle],[data-layer-on],#btn-practice,#chips-more,#btn-install,#sheet-back,#btn-uk,#btn-text,#btn-locate,#btn-centre,#sheet-close,.sheet-backdrop',
   );
   if (!el) return;
+  opener = el;
 
   if (el.dataset.tab) return showTab(el.dataset.tab as Tab);
   if (el.dataset.open) return openStory(el.dataset.open as 'history' | 'dev' | 'help' | 'note', el.dataset.id!);
@@ -429,12 +531,13 @@ document.addEventListener('click', (ev) => {
     return;
   }
   if (el.dataset.showMap) {
-    closeSheet();
+    closeSheet({ keepHistoryEntry: true });
     showTab('map');
     const layer = el.dataset.layer as LayerId;
     setTimeout(() => {
       focusOn(el.dataset.showMap!, el.dataset.id!, layer);
       renderMapControls();
+      showChip(layer);
     }, 100);
     return;
   }
@@ -443,9 +546,12 @@ document.addEventListener('click', (ev) => {
     if (savedWords.has(w)) savedWords.delete(w);
     else savedWords.add(w);
     save('savedWords', [...savedWords]);
-    el.outerHTML = savedWords.has(w)
-      ? `<button type="button" class="btn btn-saved" data-save-word="${esc(w)}" aria-pressed="true">⭐ Saved</button>`
-      : `<button type="button" class="btn btn-ghost" data-save-word="${esc(w)}" aria-pressed="false">☆ Save word</button>`;
+    // B3: change the same button (not a new one), so focus stays on it
+    const on = savedWords.has(w);
+    el.classList.toggle('btn-saved', on);
+    el.classList.toggle('btn-ghost', !on);
+    el.setAttribute('aria-pressed', String(on));
+    el.textContent = on ? '⭐ Saved' : '☆ Save word';
     renderWords();
     return;
   }
@@ -455,13 +561,20 @@ document.addEventListener('click', (ev) => {
     return renderMapControls();
   }
   if (el.dataset.layerOn) {
-    setLayer(el.dataset.layerOn as LayerId, true);
+    const id = el.dataset.layerOn as LayerId;
+    setLayer(id, true);
     renderMapControls();
-    return showTab('map');
+    showTab('map');
+    return requestAnimationFrame(() => showChip(id));
   }
   switch (el.id) {
     case 'btn-practice':
       return startPractice();
+    case 'chips-more': {
+      const scroller = $('#layer-chips');
+      scroller.scrollLeft += scroller.clientWidth - 60;
+      return;
+    }
     case 'btn-install':
       deferredInstall?.prompt();
       return;
@@ -491,7 +604,9 @@ document.addEventListener('click', (ev) => {
 });
 
 document.addEventListener('keydown', (e) => {
-  if (e.key === 'Escape' && !sheet().hidden) closeSheet();
+  if (sheet().hidden) return;
+  if (e.key === 'Escape') closeSheet();
+  if (e.key === 'Tab') trapFocus(e);
 });
 
 // ---------- Offline message ----------
@@ -504,7 +619,8 @@ window.addEventListener('offline', updateOnline);
 // ---------- Welcome (first time only) ----------
 function welcome() {
   if (load('welcomed', false)) return;
-  openSheet(`
+  openSheet(
+    `
     <h2 id="sheet-title">Welcome to Ennis! 👋</h2>
     <p class="uk-big" lang="uk">Ласкаво просимо до Енніса!</p>
     <ul class="tips">
@@ -514,8 +630,11 @@ function welcome() {
       <li>🔊 Tap <strong>Listen</strong> to hear the text.</li>
       <li><strong>Aa</strong> (top) makes the text bigger. <strong>УКР</strong> shows or hides Ukrainian help.</li>
     </ul>
-    <button type="button" class="btn btn-wide" id="sheet-close-2">Let's start! <span lang="uk">Почнімо!</span></button>`);
-  $('#sheet-close-2').addEventListener('click', closeSheet);
+    <button type="button" class="btn btn-wide" id="sheet-close-2">Let's start! <span class="uk-hint-inline" lang="uk">Почнімо!</span></button>`,
+    false,
+    false,
+  );
+  $('#sheet-close-2').addEventListener('click', () => closeSheet());
   save('welcomed', true);
 }
 
@@ -531,6 +650,8 @@ function start() {
   renderNew();
   renderWords();
   renderMapControls();
+  $('#layer-chips').addEventListener('scroll', updateChipsMore, { passive: true });
+  window.addEventListener('resize', updateChipsMore);
   applySettings();
   updateOnline();
   const fromHash = location.hash.slice(1) as Tab;

@@ -61,5 +61,42 @@ npm run check      # only the content check
 npm run build      # content check + TypeScript check + final files in dist/
 ```
 
+## Testing
+
+The app has an automated end-to-end test suite built with [Playwright Test](https://playwright.dev) and TypeScript. It runs on two phone profiles, **Android (Pixel 7, Chromium)** and **iPhone (iPhone 14, WebKit)**, against the real production build, including the service worker.
+
+```bash
+npm test             # all tests (builds the app first)
+npm run test:smoke   # quick @smoke subset
+npm run test:types   # type-check the test code
+npm run test:report  # open the last HTML report
+npm run test:v2      # show the real failures of the known v2 bugs
+```
+
+### How the suite is organised
+
+| Folder | What is inside |
+|---|---|
+| `tests/pages/` | **Page objects** (`App`, `Sheet`). Tests use these instead of raw selectors, so a change in the HTML is fixed in one place. |
+| `tests/data/content.ts` | Reads the same `src/content/*.json` as the app. |
+| `tests/regression/` | What the app does today: map and layers, stories, words, practice, settings, speech, PWA and offline, basic accessibility. |
+| `tests/v2/` | Tests for approved bugs and improvements (see `docs/2026-11-29-exploratory-test-report.md`). They are marked with `bug('B1')` and are **expected to fail** until the fix lands. Then Playwright reports "Expected to fail, but passed", and we remove the marker. |
+| `tests/fixtures.ts` | Shared setup (see below). |
+
+### Techniques used
+- **Data-driven tests.** One test is generated for every story, development, guide and map layer. Every green word in every story is opened and checked against the glossary. New content is covered automatically.
+- **Console guard.** Any JavaScript error or `console.error` on the page fails the test, even when its assertions pass.
+- **Network isolation.** OpenStreetMap tiles are stubbed, so tests are fast, stable and work offline. We never assert on map images.
+- **Speech recorder.** `speechSynthesis` is replaced with a recorder, so tests check what would be read aloud (text, language, speed) without audio.
+- **Real offline test.** It waits for the service worker, goes offline, reloads, and checks that stories, words and safety info still work.
+- **Real tap-area measurement.** For the accessibility bug B1, `elementFromPoint` measures where a tap actually lands, including invisible tap areas.
+- **Clean state.** Every test gets a fresh browser context (empty `localStorage`).
+
+### CI
+`.github/workflows/deploy.yml` runs the type check and the full suite on every push and pull request, and uploads the HTML report as an artifact. GitHub Pages deploys from `main` **only when all tests pass**.
+
+### What stays manual
+Some things can't be automated well: real speech output, real GPS, the "Add to Home Screen" flow on a real iPhone, phone calls, and content accuracy. They stay in `docs/QA-checklist.md`.
+
 ## Tech
 TypeScript, Vite, Leaflet, vite-plugin-pwa (Workbox). Map data © OpenStreetMap contributors. Hosting: GitHub Pages (free).

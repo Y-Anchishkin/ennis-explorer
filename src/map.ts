@@ -29,7 +29,8 @@ export const LAYERS: { id: LayerId; icon: string; label: string; labelUk: string
 
 const DEFAULT_ON: LayerId[] = ['history', 'help'];
 
-type OpenFn = (kind: 'history' | 'dev' | 'help' | 'note', id: string) => void;
+// Pop-ups open below the layer buttons, so the buttons never cover a pop-up (or its ✕)
+const POPUP: L.PopupOptions = { autoPanPaddingTopLeft: [12, 64], autoPanPaddingBottomRight: [12, 24] };
 
 let map: L.Map | undefined;
 let meMarker: L.CircleMarker | undefined;
@@ -42,8 +43,9 @@ function pinIcon(layer: LayerId, approx = false): L.DivIcon {
   return L.divIcon({
     className: '',
     html: `<div class="pin${approx ? ' pin-approx' : ''}" style="--pin:${l.color}"><span>${l.icon}</span></div>`,
-    iconSize: [40, 40],
-    iconAnchor: [20, 38],
+    // The visible pin is 40 px. The icon box is 48 px, so the tap area is bigger (B1).
+    iconSize: [48, 48],
+    iconAnchor: [24, 42],
     popupAnchor: [0, -34],
   });
 }
@@ -53,7 +55,7 @@ function storyPopup(s: Story, kind: string, extra = ''): HTMLElement {
   div.className = 'popup';
   div.innerHTML = `
     <strong>${esc(s.title)}</strong>
-    ${s.titleUk ? `<div class="uk-hint">${esc(s.titleUk)}</div>` : ''}
+    ${s.titleUk ? `<div class="uk-hint" lang="uk">${esc(s.titleUk)}</div>` : ''}
     ${extra}
     ${s.approx ? '<div class="small">📍 The pin shows the area, not the exact building.</div>' : ''}
     <button type="button" class="btn btn-small" data-open="${kind}" data-id="${esc(s.id)}">Read more ›</button>`;
@@ -69,7 +71,7 @@ function poiPopup(p: Poi, what: string): string {
 function addStory(layer: LayerId, s: Story, kind: string, extra = '') {
   if (s.lat === undefined || s.lon === undefined) return;
   const m = L.marker([s.lat, s.lon], { icon: pinIcon(layer, s.approx), title: s.title, alt: s.title });
-  m.bindPopup(storyPopup(s, kind, extra));
+  m.bindPopup(storyPopup(s, kind, extra), POPUP);
   groups.get(layer)!.addLayer(m);
   markersById.set(`${kind}:${s.id}`, m);
 }
@@ -77,12 +79,12 @@ function addStory(layer: LayerId, s: Story, kind: string, extra = '') {
 function addPois(layer: LayerId, list: Poi[], what: string) {
   for (const p of list) {
     const m = L.marker([p.lat, p.lon], { icon: pinIcon(layer), title: p.name, alt: p.name });
-    m.bindPopup(poiPopup(p, what));
+    m.bindPopup(poiPopup(p, what), POPUP);
     groups.get(layer)!.addLayer(m);
   }
 }
 
-export function initMap(el: HTMLElement, onOpen: OpenFn): void {
+export function initMap(el: HTMLElement): void {
   if (map) return;
   map = L.map(el, { zoomControl: true, attributionControl: true }).setView(ENNIS_CENTRE, 16);
   L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
@@ -97,7 +99,7 @@ export function initMap(el: HTMLElement, onOpen: OpenFn): void {
     addStory('changes', d, 'dev', `<div class="small">${esc(d.when)}</div>`);
   }
   for (const h of safety.helpPlaces) {
-    addStory('help', h, 'help', `<div class="small">${esc(h.address)}${h.phone ? ` · <a href="tel:${h.phone.replace(/\s/g, '')}">${esc(h.phone)}</a>` : ''}</div>`);
+    addStory('help', h, 'help', `<div class="small">${esc(h.address)}${h.phone ? `</div><div><a class="tel" href="tel:${h.phone.replace(/\s/g, '')}">📞 ${esc(h.phone)}</a>` : ''}</div>`);
   }
   for (const n of safety.notes) addStory('notes', n, 'note', `<div class="small">${esc(n.date)}</div>`);
   addPois('pharmacy', services.pharmacies, 'Pharmacy');
@@ -106,12 +108,8 @@ export function initMap(el: HTMLElement, onOpen: OpenFn): void {
   addPois('help', services.transport, 'Buses and trains');
 
   for (const id of enabled) groups.get(id)?.addTo(map);
-
-  // Popups contain a "Read more" button
-  map.on('popupopen', (e) => {
-    const btn = e.popup.getElement()?.querySelector<HTMLButtonElement>('[data-open]');
-    btn?.addEventListener('click', () => onOpen(btn.dataset.open as Parameters<OpenFn>[0], btn.dataset.id!));
-  });
+  // The "Read more" button in pop-ups is handled by the one click handler in main.ts.
+  // (A second listener here opened the story twice: bug B5.)
 }
 
 export function isLayerOn(id: LayerId): boolean {

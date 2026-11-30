@@ -57,12 +57,13 @@
     "title": "Library and English classes",
     "titleUk": "Бібліотека і курси англійської",
     "points": [
-      "De Valera Library is next to glór, on the Causeway Link. Joining a public library in Ireland is free.",
+      "De Valera Library is next to glór. Joining Clare libraries is free.",
       "English classes for adults are called [[ESOL]] (English for Speakers of Other Languages). The College of Further Education and Training (Limerick and Clare ETB) runs ESOL classes in Clare. See collegeoffet.ie or ask at the library.",
       "Use this app: tap the green words to learn them, and save new words with ⭐."
     ],
     "sources": [
-      { "title": "Clare County Council: new County Library", "url": "https://clarecoco.ie/your-council/[news]/taoiseach-simon-harris-officially-opens-clare-s-new-county-library-and-cultural-centre.html" },
+      { "title": "Clare County Council: Annual Report 2024 (page 72, the new library beside glór)", "url": "https://www.clarecoco.ie/sites/default/files/2025-10/annual-report-2024-58430.pdf" },
+      { "title": "Clare County Council: Library Service (membership is free)", "url": "https://www.clarecoco.ie/arts-culture-and-libraries/library/library-service" },
       { "title": "College of FET: Ennistymon campus courses (ESOL)", "url": "https://collegeoffet.ie/ennistymon-campus/" }
     ]
   },
