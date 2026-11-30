@@ -70,8 +70,10 @@ npm test             # all tests (builds the app first)
 npm run test:smoke   # quick @smoke subset
 npm run test:types   # type-check the test code
 npm run test:report  # open the last HTML report
-npm run test:v2      # show the real failures of the known v2 bugs
+npm run test:v2      # run the v2 tests with every bug() marker treated as fixed
 ```
+
+**Example report:** [Test report, 30 Nov 2026](docs/2026-11-30-test-report.md): 266 passed, 0 failed, 4 skipped on both phone profiles, with the full Playwright HTML report.
 
 ### How the suite is organised
 
@@ -80,7 +82,7 @@ npm run test:v2      # show the real failures of the known v2 bugs
 | `tests/pages/` | **Page objects** (`App`, `Sheet`). Tests use these instead of raw selectors, so a change in the HTML is fixed in one place. |
 | `tests/data/content.ts` | Reads the same `src/content/*.json` as the app. |
 | `tests/regression/` | What the app does today: map and layers, stories, words, practice, settings, speech, PWA and offline, basic accessibility. |
-| `tests/v2/` | Tests for approved bugs and improvements (see `docs/2026-11-29-exploratory-test-report.md`). They are marked with `bug('B1')` and are **expected to fail** until the fix lands. Then Playwright reports "Expected to fail, but passed", and we remove the marker. |
+| `tests/v2/` | Tests for approved bugs and improvements (see `docs/2026-11-29-exploratory-test-report.md`). Each test was written **before** its fix and marked with `bug('B1')` as an expected failure. When the fix landed, Playwright reported "Expected to fail, but passed", and we removed the marker. All v2 bugs are fixed now, so these tests guard against them coming back. |
 | `tests/fixtures.ts` | Shared setup (see below). |
 
 ### Techniques used
