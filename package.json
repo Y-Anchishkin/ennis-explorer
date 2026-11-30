@@ -7,10 +7,17 @@
     "dev": "vite",
     "check": "node scripts/check-content.mjs",
     "build": "node scripts/check-content.mjs && tsc && vite build",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "test": "playwright test",
+    "test:smoke": "playwright test --grep @smoke",
+    "test:v2": "EXPECT_FIXED=1 playwright test tests/v2",
+    "test:types": "tsc -p tests",
+    "test:report": "playwright show-report"
   },
   "devDependencies": {
+    "@playwright/test": "^1.65.1",
     "@types/leaflet": "^1.9.23",
+    "@types/node": "^22.20.7",
     "typescript": "~7.0.2",
     "vite": "^8.4.0",
     "vite-plugin-pwa": "^2.0.0"
