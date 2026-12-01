@@ -94,5 +94,4 @@ To check a new version on a real phone, run `npm run build && npm run preview --
 - Cannot be automated well: real speech output, the real "Add to Home Screen" flow, real GPS, real iOS Safari. Keep these in `docs/QA-checklist.md`.
 
 ### Open items
-- The plan's first step was to fix the owner's "minor comments" from his manual testing. It is not recorded whether these were collected: ask him.
 - Ideas, not agreed yet: axe-core accessibility scan, visual comparison of the sheet and tabs (not the map), and running the suite on real devices.
